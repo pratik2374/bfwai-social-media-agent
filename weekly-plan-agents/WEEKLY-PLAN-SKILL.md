@@ -50,9 +50,9 @@ Follow `templates/tweet-template.md`. Attention-grabbing hooks, concise insights
 Location: `output/week-X/blogs/technical/`
 Follow `templates/technical-blog-template.md`. Describe the architecture, implementation, and benchmarks of AI systems. Include Mermaid diagrams and code walkthroughs.
 
-### 5. Code Snippets (`.md` + `.html`)
+### 5. Code Snippets (`.md` + `.html` + Tweet)
 Location: `output/week-X/snippets/`
-Follow `templates/code-snippet-template.md`. Extremely short snippets (13-14 lines max) demonstrating native SDK usage (e.g., `openai` SDK with `base_url`). Immediately generate `.html` views.
+Follow `templates/code-snippet-template.md`. Extremely short snippets (13-14 lines max) demonstrating native SDK usage (e.g., `openai` SDK with `base_url`). Immediately generate `.html` views. **IMPORTANT: For every code snippet generated, you MUST also generate an accompanying Tweet thread or single Tweet highlighting the snippet.**
 
 ### 6. Coding Blogs (`.md`)
 Location: `output/week-X/blogs/coding/`
@@ -116,9 +116,9 @@ week,type,title,filename,filepath,image_html_path,image_html_path_v2,date,video_
 | `image_html_path` | Snippets only — `.html` path (leave blank if N/A) | `output/week-1/snippets/weather.html` |
 | `image_html_path_v2`| Snippets only — `-v2.html` path (leave blank if N/A) | `output/week-1/snippets/weather-v2.html` |
 | `date` | ISO date | `2026-03-01` |
-| `video_generation` | boolean string to indicate if a video demo is needed | `true` |
-| `prompt` | The actual prompt string (use quotes if it contains commas) | `"Act as an expert Full-Stack AI developer..."` |
-| `test_case` | The test case string (use quotes if it contains commas) | `"1. Open the sidebar..."` |
+| `video_generation` | Set to `true` ONLY if the content requires human intervention (e.g. creating a video demo, UI apps). Otherwise `false`. | `true` |
+| `prompt` | The **filepath location** of the prompt file (do NOT store the raw prompt text here) | `output/week-1/prompts/app.md` |
+| `test_case` | The **filepath location** of the test case file (do NOT store raw test cases here) | `output/week-1/prompts/app.md` |
 
 ### Execution Steps
 1. Check if `output/week-X/week-X-content.csv` exists using `view_file`.

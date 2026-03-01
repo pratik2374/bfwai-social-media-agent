@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Function Calling — Portkey AI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fira+Code:wght@400;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 420px;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: auto;
+            background: #f0f0f5;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(160, 150, 200, 0.18) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(160, 150, 200, 0.18) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 55% 70% at -5% 60%, rgba(147, 197, 253, 0.45) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 60% at 105% 50%, rgba(252, 165, 165, 0.40) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+            padding: 64px 64px 0 64px;
+        }
+
+        .logos {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 36px;
+        }
+
+        .logo-portkey {
+            width: 52px;
+            height: 52px;
+            background: #ede9fe;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logo-portkey svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .logo-provider {
+            width: 52px;
+            height: 52px;
+            background: #d1fae5;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logo-provider svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .provider-name {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1a1523;
+            letter-spacing: -0.3px;
+        }
+
+        .model-name {
+            font-size: 52px;
+            font-weight: 700;
+            color: #0f0a1e;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .model-desc {
+            font-size: 24px;
+            line-height: 1.5;
+            color: #4a4060;
+            font-weight: 400;
+            max-width: 680px;
+            margin-bottom: 48px;
+        }
+
+        .code-card {
+            background: #ffffff;
+            border-radius: 20px 20px 0 0;
+            border: 1px solid rgba(200, 195, 220, 0.5);
+            border-bottom: none;
+            box-shadow: 0 -4px 40px rgba(100, 80, 160, 0.10);
+            overflow: hidden;
+        }
+
+        .code-body {
+            padding: 28px 32px 28px 32px;
+            font-family: 'Fira Code', monospace;
+            font-size: 20px;
+            line-height: 1.75;
+        }
+
+        .code-row {
+            display: flex;
+            align-items: baseline;
+        }
+
+        .line-num {
+            width: 36px;
+            text-align: right;
+            color: #c8c0dc;
+            font-size: 17px;
+            margin-right: 28px;
+            flex-shrink: 0;
+        }
+
+        .code-text {
+            white-space: pre;
+            color: #1a1030;
+        }
+
+        [data-t="kw"] {
+            color: #7c3aed;
+        }
+
+        [data-t="fn"] {
+            color: #0891b2;
+        }
+
+        [data-t="str"] {
+            color: #0891b2;
+        }
+
+        [data-t="num"] {
+            color: #b45309;
+        }
+
+        [data-t="cmt"] {
+            color: #9ca3af;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="content">
+        <div class="logos">
+            <div class="logo-portkey">
+                <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="6" cy="14" r="3" fill="#7c3aed" />
+                    <circle cx="22" cy="7" r="3" fill="#7c3aed" />
+                    <circle cx="22" cy="21" r="3" fill="#7c3aed" />
+                    <line x1="9" y1="14" x2="19" y2="7.5" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" />
+                    <line x1="9" y1="14" x2="19" y2="20.5" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </div>
+            <div class="logo-provider">
+                <svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="13" cy="13" r="10" stroke="#059669" stroke-width="2" />
+                </svg>
+            </div>
+            <span class="provider-name">OpenAI</span>
+        </div>
+        <h1 class="model-name">Function Calling</h1>
+        <p class="model-desc">Give your LLM tools like internet access, database lookups, and API integrations.</p>
+        <div class="code-card">
+            <div class="code-body">
+                <div class="code-row"><span class="line-num">1</span><span class="code-text"><span
+                            data-t="kw">import</span> <span data-t="fn">os</span></span></div>
+                <div class="code-row"><span class="line-num">2</span><span class="code-text"><span
+                            data-t="kw">from</span> openai <span data-t="kw">import</span> OpenAI</span></div>
+                <div class="code-row"><span class="line-num">3</span><span class="code-text">&nbsp;</span></div>
+                <div class="code-row"><span class="line-num">4</span><span class="code-text">client =
+                        OpenAI(api_key=<span data-t="fn">os</span>.<span data-t="fn">getenv</span>(<span
+                            data-t="str">"OPENAI_API_KEY"</span>))</span></div>
+                <div class="code-row"><span class="line-num">5</span><span class="code-text">&nbsp;</span></div>
+                <div class="code-row"><span class="line-num">6</span><span class="code-text">tools = [{</span></div>
+                <div class="code-row"><span class="line-num">7</span><span class="code-text"> <span
+                            data-t="str">"type"</span>: <span data-t="str">"function"</span>,</span></div>
+                <div class="code-row"><span class="line-num">8</span><span class="code-text"> <span
+                            data-t="str">"function"</span>: { <span data-t="str">"name"</span>: <span
+                            data-t="str">"get_weather"</span>, <span data-t="str">"parameters"</span>: {...} }</span>
+                </div>
+                <div class="code-row"><span class="line-num">9</span><span class="code-text">}]</span></div>
+                <div class="code-row"><span class="line-num">10</span><span class="code-text">&nbsp;</span></div>
+                <div class="code-row"><span class="line-num">11</span><span class="code-text">response =
+                        client.chat.completions.<span data-t="fn">create</span>(</span></div>
+                <div class="code-row"><span class="line-num">12</span><span class="code-text"> model=<span
+                            data-t="str">"gpt-4o"</span>,</span></div>
+                <div class="code-row"><span class="line-num">13</span><span class="code-text"> messages=[{<span
+                            data-t="str">"role"</span>: <span data-t="str">"user"</span>, <span
+                            data-t="str">"content"</span>: <span data-t="str">"Weather in Toyko?"</span>}],</span></div>
+                <div class="code-row"><span class="line-num">14</span><span class="code-text"> tools=tools</span></div>
+                <div class="code-row"><span class="line-num">15</span><span class="code-text">)</span></div>
+                <div class="code-row"><span class="line-num">16</span><span class="code-text"><span
+                            data-t="fn">print</span>(response.choices[0].message.tool_calls) <span data-t="cmt"># ✨
+                            Returns parsed JSON!</span></span></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

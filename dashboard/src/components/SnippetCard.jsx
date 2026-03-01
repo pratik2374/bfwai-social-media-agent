@@ -127,7 +127,7 @@ export default function SnippetCard({ code, filename, variant, providerName, mod
                                 <div className="editor-watermark" style={{ padding: '8px 28px 16px', display: 'flex', alignItems: 'center', gap: '8px', borderTop: '1px solid rgba(255, 255, 255, 0.05)' }}>
                                     <img src={logoImg} className="wm-logo" alt="Portkey Logo" style={{ width: '20px', height: '20px', borderRadius: '4px' }} />
                                     <div className="wm-text" style={{ color: '#6b6490', fontSize: '11px', fontFamily: '-apple-system, sans-serif' }}>
-                                        portkey.ai &nbsp;·&nbsp; <span style={{ color: '#9993b5' }}>AI Gateway</span>
+                                        buildfastwithai.com &nbsp;·&nbsp; <span style={{ color: '#9993b5' }}>GenAI Education</span>
                                     </div>
                                 </div>
                             </div>

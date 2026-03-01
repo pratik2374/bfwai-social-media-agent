@@ -43,6 +43,45 @@ export default function App() {
         setExpandedDates(newSet);
     };
 
+    const handleDeleteDate = async (date) => {
+        if (!confirm(`Are you sure you want to delete all content for ${date}?`)) return;
+        try {
+            const res = await fetch(`/api/content/date/${date}`, { method: 'DELETE' });
+            if (res.ok) {
+                setGroupedData(prev => {
+                    const next = { ...prev };
+                    delete next[date];
+                    return next;
+                });
+            }
+        } catch (err) {
+            alert('Failed to delete date: ' + err.message);
+        }
+    };
+
+    const handleTogglePosted = async (id, newPostedStatus) => {
+        try {
+            const res = await fetch(`/api/content/${id}/posted`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ posted: newPostedStatus })
+            });
+            if (res.ok) {
+                setGroupedData(prev => {
+                    const next = { ...prev };
+                    for (const date in next) {
+                        next[date] = next[date].map(item =>
+                            item._id === id ? { ...item, posted: newPostedStatus } : item
+                        );
+                    }
+                    return next;
+                });
+            }
+        } catch (err) {
+            alert('Failed to update status: ' + err.message);
+        }
+    };
+
     const handleSnippetClick = async (row, htmlPath) => {
         if (!htmlPath) return;
         const file = htmlPath.split('/').pop();
@@ -107,30 +146,67 @@ export default function App() {
                             const isExpanded = expandedDates.has(date);
                             const items = groupedData[date];
 
+                            const d = new Date(date);
+                            const formattedDate = !isNaN(d.getTime())
+                                ? `${d.getDate()} ${d.toLocaleString('default', { month: 'short' })} content`
+                                : date;
+
                             return (
                                 <div key={date} className="date-group" style={{ marginBottom: '16px', background: 'white', borderRadius: '8px', border: '1px solid #e2e8f0', overflow: 'hidden' }}>
                                     <div
                                         className="date-header"
-                                        onClick={() => toggleDate(date)}
                                         style={{ padding: '16px', background: '#f8fafc', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: isExpanded ? '1px solid #e2e8f0' : 'none' }}
+                                        onClick={() => toggleDate(date)}
                                     >
-                                        <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#0f172a' }}>📅 {date}</h3>
+                                        <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#0f172a' }}>📅 {formattedDate}</h3>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                                             <span style={{ fontSize: '0.875rem', color: '#64748b', fontWeight: 500 }}>{items.length} items</span>
+                                            <button
+                                                onClick={(e) => { e.stopPropagation(); handleDeleteDate(date); }}
+                                                style={{ background: '#fee2e2', color: '#991b1b', border: '1px solid #fca5a5', padding: '4px 8px', borderRadius: '4px', cursor: 'pointer', fontSize: '0.875rem' }}
+                                            >
+                                                🗑️ Delete
+                                            </button>
                                             <span style={{ fontSize: '1.2rem', color: '#94a3b8', transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s' }}>▼</span>
                                         </div>
                                     </div>
 
-                                    {isExpanded && (
-                                        <div style={{ padding: '16px' }}>
-                                            <ContentTable
-                                                rows={items}
-                                                onSnippetClick={handleSnippetClick}
-                                                onFileOpen={handleFileOpen}
-                                                onViewPairedTweet={handleViewPairedTweet}
-                                            />
-                                        </div>
-                                    )}
+                                    {isExpanded && (() => {
+                                        const unposted = items.filter(i => !i.posted);
+                                        const posted = items.filter(i => i.posted);
+                                        return (
+                                            <div style={{ padding: '16px' }}>
+                                                {unposted.length > 0 && (
+                                                    <ContentTable
+                                                        rows={unposted}
+                                                        onSnippetClick={handleSnippetClick}
+                                                        onFileOpen={handleFileOpen}
+                                                        onViewPairedTweet={handleViewPairedTweet}
+                                                        onTogglePosted={handleTogglePosted}
+                                                    />
+                                                )}
+                                                {posted.length > 0 && (
+                                                    <div style={{ marginTop: '24px', background: '#f1f5f9', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                                                        <div style={{ padding: '12px 16px', borderBottom: '1px solid #e2e8f0', color: '#475569', fontWeight: 600 }}>
+                                                            ✅ Posted Content
+                                                        </div>
+                                                        <div style={{ padding: '16px', opacity: 0.85 }}>
+                                                            <ContentTable
+                                                                rows={posted}
+                                                                onSnippetClick={handleSnippetClick}
+                                                                onFileOpen={handleFileOpen}
+                                                                onViewPairedTweet={handleViewPairedTweet}
+                                                                onTogglePosted={handleTogglePosted}
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                )}
+                                                {unposted.length === 0 && posted.length === 0 && (
+                                                    <div style={{ color: '#64748b' }}>No items available.</div>
+                                                )}
+                                            </div>
+                                        );
+                                    })()}
                                 </div>
                             );
                         })}
@@ -166,12 +242,4 @@ export default function App() {
     );
 }
 
-export const TYPE_META = {
-    cookbook: { icon: '📓', label: 'Cookbooks', color: '#7c5cbf' },
-    tweet: { icon: '🐦', label: 'Tweets', color: '#1d9bf0' },
-    linkedin: { icon: '💼', label: 'LinkedIn', color: '#0a66c2' },
-    blog_technical: { icon: '📝', label: 'Tech Blog', color: '#9333ea' },
-    blog_coding: { icon: '💻', label: 'Dev Blog', color: '#059669' },
-    snippet: { icon: '🔧', label: 'Snippets', color: '#d97706' },
-    guide: { icon: '📚', label: 'Guides', color: '#2563eb' },
-};
+

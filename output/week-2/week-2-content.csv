@@ -1,0 +1,5 @@
+week,type,title,filename,filepath,image_html_path,image_html_path_v2,date,video_generation,prompt,test_case
+week-2,snippet,Day 1: Your First OpenAI API Call,openai-first-call-snippets.md,output/week-2/snippets/openai-first-call-snippets.md,output/week-2/snippets/openai-first-call-snippets.html,output/week-2/snippets/openai-first-call-snippets-v2.html,2026-03-02,false,,
+week-2,thread,Day 1: Your First OpenAI API Call Thread,openai-first-call-thread.md,output/week-2/tweets/openai-first-call-thread.md,,,2026-03-02,false,,
+week-2,thread,I replaced my workflow with Claude Code,claude-code-workflow-thread.md,output/week-2/tweets/claude-code-workflow-thread.md,,,2026-03-02,false,,
+week-2,tweet,Poll: Which AI model surprised you most,february-ai-model-poll-tweet.md,output/week-2/tweets/february-ai-model-poll-tweet.md,,,2026-03-02,false,,

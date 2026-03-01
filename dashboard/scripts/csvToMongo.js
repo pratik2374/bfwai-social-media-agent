@@ -8,7 +8,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const OUTPUT_DIR = path.resolve(__dirname, '../output');
+const OUTPUT_DIR = path.resolve(__dirname, '../../output');
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/buildfastwithai';
 
 // Determine the schema for MongoDB
@@ -24,6 +24,7 @@ const ContentSchema = new mongoose.Schema({
   video_generation: { type: Boolean, default: false },
   prompt: String,
   test_case: String,
+  posted: { type: Boolean, default: false },
 });
 
 const Content = mongoose.model('Content', ContentSchema);
@@ -33,9 +34,7 @@ async function migrate() {
     await mongoose.connect(MONGO_URI);
     console.log('Connected to MongoDB');
 
-    // Clear existing data (optional, but good for fresh imports)
-    await Content.deleteMany({});
-    console.log('Cleared existing content in database');
+    // We removed deleteMany to preserve `posted` status on upsert
 
     if (!fs.existsSync(OUTPUT_DIR)) {
       console.log('No output directory found. Nothing to migrate.');
@@ -52,7 +51,7 @@ async function migrate() {
       const csvPath = path.join(OUTPUT_DIR, week, `${week}-content.csv`);
       if (fs.existsSync(csvPath)) {
         console.log(`Processing ${csvPath}...`);
-        
+
         await new Promise((resolve, reject) => {
           const results = [];
           fs.createReadStream(csvPath)
@@ -76,7 +75,14 @@ async function migrate() {
             })
             .on('end', async () => {
               if (results.length > 0) {
-                await Content.insertMany(results);
+                // Upsert to preserve `posted` status
+                for (const r of results) {
+                  await Content.updateOne(
+                    { filepath: r.filepath },
+                    { $set: r },
+                    { upsert: true }
+                  );
+                }
                 totalImported += results.length;
               }
               resolve();

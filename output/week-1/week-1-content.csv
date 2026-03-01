@@ -1,5 +1,0 @@
-week,type,title,filename,filepath,date,video_generation,prompt,test_case
-week-1,prompt,Sample App Generator,demo-app-prompt.md,output/week-1/prompts/demo-app-prompt.md,2026-03-01,true,"Build a weather app using OpenRouter","Test the API key input"
-week-1,snippet,OpenAI SDK Example,cerebras-snippet.py,output/week-1/snippets/cerebras-snippet.py,2026-03-01,false,,
-week-1,blog_technical,Gen AI Agent Blog,agent-researcher.md,output/week-1/blogs/agent-researcher.md,2026-02-28,false,,
-week-1,cookbook,Pinecone Vector DB,vector-db-guide.ipynb,output/week-1/cookbooks/vector-db-guide.ipynb,2026-02-27,false,,

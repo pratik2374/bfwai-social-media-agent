@@ -31,6 +31,7 @@ const ContentSchema = new mongoose.Schema({
   video_generation: { type: Boolean, default: false },
   prompt: String,
   test_case: String,
+  posted: { type: Boolean, default: false },
 });
 
 const Content = mongoose.models.Content || mongoose.model('Content', ContentSchema);
@@ -58,6 +59,33 @@ app.get('/api/content', async (req, res) => {
 
 // ── GET /api/snippet-code/:week/:file ─────────────────────────────────────
 // Reads the HTML snippet file and extracts raw code
+
+// ── PUT /api/content/:id/posted ────────────────────────────────────────────
+// Toggle the posted boolean
+app.use(express.json());
+app.put('/api/content/:id/posted', async (req, res) => {
+  try {
+    const content = await Content.findByIdAndUpdate(
+      req.params.id,
+      { posted: req.body.posted },
+      { new: true }
+    );
+    res.json(content);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// ── DELETE /api/content/date/:date ─────────────────────────────────────────
+// Deletes all content for a given date
+app.delete('/api/content/date/:date', async (req, res) => {
+  try {
+    const result = await Content.deleteMany({ date: req.params.date });
+    res.json({ success: true, count: result.deletedCount });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
 app.get('/api/snippet-code/:week/:file', (req, res) => {
   const htmlPath = path.join(OUTPUT_DIR, req.params.week, 'snippets', req.params.file);
   if (!fs.existsSync(htmlPath)) {

@@ -8,6 +8,7 @@ export default function FileViewer({ filepath, filename, fileType: initialType, 
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [toast, setToast] = useState('');
 
     useEffect(() => {
         fetch(`/api/file-content?path=${encodeURIComponent(filepath)}`)
@@ -15,6 +16,21 @@ export default function FileViewer({ filepath, filename, fileType: initialType, 
             .then(d => { setData(d); setLoading(false); })
             .catch(() => { setError('Failed to load file'); setLoading(false); });
     }, [filepath]);
+
+    const handleCopy = async () => {
+        if (!data) return;
+        try {
+            let text = '';
+            if (data.fileType === 'markdown') text = data.content;
+            else if (data.fileType === 'notebook') text = JSON.stringify(data, null, 2);
+            await navigator.clipboard.writeText(text);
+            setToast('✅ Copied!');
+            setTimeout(() => setToast(''), 2500);
+        } catch (err) {
+            setToast('❌ Error');
+            setTimeout(() => setToast(''), 2500);
+        }
+    };
 
     const stopProp = e => e.stopPropagation();
 
@@ -28,7 +44,11 @@ export default function FileViewer({ filepath, filename, fileType: initialType, 
                         <span className="fv-icon">{getIcon(data?.fileType || initialType)}</span>
                         <span>{data?.name || filename}</span>
                     </div>
-                    <button className="fv-close" onClick={onClose}>✕</button>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                        {toast && <span style={{ fontSize: '0.875rem', color: '#059669', background: '#d1fae5', padding: '4px 8px', borderRadius: '4px', fontWeight: '500' }}>{toast}</span>}
+                        <button className="fv-action-btn" onClick={handleCopy} title="Copy Content" style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.25rem', padding: '4px' }}>📋</button>
+                        <button className="fv-action-btn" onClick={onClose} title="Close" style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '1.25rem', padding: '4px', marginLeft: '4px' }}>✕</button>
+                    </div>
                 </div>
 
                 {/* Body */}

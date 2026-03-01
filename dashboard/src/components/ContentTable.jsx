@@ -1,8 +1,16 @@
-import { TYPE_META } from '../App';
+export const TYPE_META = {
+    cookbook: { icon: '📓', label: 'Cookbooks', color: '#7c5cbf' },
+    tweet: { icon: '🐦', label: 'Tweets', color: '#1d9bf0' },
+    linkedin: { icon: '💼', label: 'LinkedIn', color: '#0a66c2' },
+    blog_technical: { icon: '📝', label: 'Tech Blog', color: '#9333ea' },
+    blog_coding: { icon: '💻', label: 'Dev Blog', color: '#059669' },
+    snippet: { icon: '🔧', label: 'Snippets', color: '#d97706' },
+    guide: { icon: '📚', label: 'Guides', color: '#2563eb' },
+};
 
-const TYPE_ORDER = ['cookbook', 'tweet', 'linkedin', 'blog_technical', 'blog_coding', 'snippet', 'guide'];
+const TYPE_ORDER = ['cookbook', 'tweet', 'linkedin', 'blog_technical', 'blog_coding', 'snippet', 'guide', 'prompt'];
 
-export default function ContentTable({ rows, onSnippetClick, onFileOpen, onViewPairedTweet }) {
+export default function ContentTable({ rows, onSnippetClick, onFileOpen, onViewPairedTweet, onTogglePosted }) {
     const groups = TYPE_ORDER
         .map(type => ({ type, items: rows.filter(r => r.type === type) }))
         .filter(g => g.items.length > 0);
@@ -72,6 +80,7 @@ export default function ContentTable({ rows, onSnippetClick, onFileOpen, onViewP
                         <table className="content-table">
                             <thead>
                                 <tr>
+                                    <th style={{ width: '60px', textAlign: 'center' }}>Posted</th>
                                     <th>Title</th>
                                     <th>Filename</th>
                                     <th>Actions</th>
@@ -88,9 +97,17 @@ export default function ContentTable({ rows, onSnippetClick, onFileOpen, onViewP
 
                                     return (
                                         <tr key={i}>
+                                            <td className="status-cell" style={{ textAlign: 'center' }}>
+                                                <input
+                                                    type="checkbox"
+                                                    checked={!!row.posted}
+                                                    onChange={(e) => onTogglePosted && onTogglePosted(row._id, e.target.checked)}
+                                                    style={{ transform: 'scale(1.2)', cursor: 'pointer' }}
+                                                />
+                                            </td>
                                             <td className="title-cell" style={{ maxWidth: '300px', whiteSpace: 'normal' }}>
                                                 {row.title}
-                                                {row.video_generation && <span style={{ marginLeft: 8, background: '#fee2e2', color: '#991b1b', padding: '2px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold' }}>VIDEO GEN</span>}
+                                                {row.video_generation && <span style={{ marginLeft: 8, background: '#fee2e2', color: '#991b1b', padding: '2px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold' }}>VIDEO/APP</span>}
                                             </td>
                                             <td className="file-cell">{row.filename}</td>
                                             <td>
@@ -117,12 +134,6 @@ export default function ContentTable({ rows, onSnippetClick, onFileOpen, onViewP
                                                     {isIpynb && (
                                                         <button className="btn-view" style={{ marginLeft: '8px', background: '#dcfce7', color: '#166534', border: '1px solid #bbf7d0' }} onClick={() => handleDownload(row)}>
                                                             ⬇️ Download
-                                                        </button>
-                                                    )}
-
-                                                    {isCopyable && (
-                                                        <button className="btn-view" style={{ marginLeft: '8px', background: '#fef3c7', color: '#92400e', border: '1px solid #fde68a' }} onClick={() => handleCopy(row.filepath)}>
-                                                            📋 Copy
                                                         </button>
                                                     )}
 
