@@ -1,0 +1,47 @@
+,,,,,,,,,,
+,,,,,,,,,,
+Day,Bucket,Content Title,CATEGORY,Type,Platform,Notes,Hashtags,Time (EST),Assigned,Status
+,,,,,,,,,,
+Monday,2. FOUNDATIONS,Day 1: Your First OpenAI API Call (3 Lines of Code),Beginner Series START,Thread + Code + Demo,Twitter + GitHub,NEW SERIES! Post daily for 30 days. Pin master thread. Include concept + visual + copy-paste code + working demo link,#LearnAI #Day1 #OpenAI,09:00,,TO DO
+Monday,4. DEV WORKFLOWS,I replaced my workflow with Claude Code. What happened after 30 days:,Personal Results,Long Thread + Metrics,Twitter,"TRANSPARENCY: Share actual numbers (time saved, bugs found, productivity). Include screenshots. End with Should you switch?",#ClaudeCode #DevProductivity,14:00,,TO DO
+Monday,1. LATEST,Poll: Which AI model surprised you most in February?,Community Poll,Poll + Discussion,Twitter,"Options: GPT-5, Claude 4.5, Gemini 3, Llama 4. Follow with thread on why each is impressive.",#AI #Poll,19:00,,TO DO
+Tuesday,4. DEV WORKFLOWS,React + AI: Building Real-Time Chat in 15 Minutes,Build Tutorial,Video (90s) + Code,YouTube + Twitter,"ADDRESSES FEEDBACK: Show React not Streamlit. Real-time coding with AI. Show struggles. Upload to YouTube, share on Twitter.",#React #AI #WebDev,09:00,,TO DO
+Tuesday,3. CORE CONCEPTS,Why RAG is failing your app (and what to do instead),Controversial Take,Thread + Solutions,Twitter,"HOT TAKE: Challenge RAG hype. Explain mistakes. Offer alternatives: fine-tuning, prompts, hybrid. Expect pushback!",#RAG #AI #HotTake,12:00,,TO DO
+Tuesday,1. LATEST,Claude 4.5 broke my mental model. Thread on what changed:,Analysis Thread,Technical Analysis,Twitter,Deep dive on capability improvements. Share examples. Compare with GPT-5. Position as insider analysis.,#Claude #AI,19:30,,TO DO
+Wednesday,2. FOUNDATIONS,Day 2: Understanding Tokens (What beginners get wrong),Beginner Series,Thread + Visual,Twitter,30-day series. Explain tokenization with pizza analogy. Show visual. Include token calculator.,#LearnAI #Day2 #Tokens,09:00,,TO DO
+Wednesday,5. ADVANCED,I built 10 AI agents. Here is what worked (with metrics):,Results Post,Long Thread + Data,Twitter,TRANSPARENCY: App 1: 10K users $500 revenue. App 7: 0 users total failure. Share lessons. Include code snippets.,#AIAgents #BuildInPublic,13:00,,TO DO
+Wednesday,4. DEV WORKFLOWS,My $0 AI setup that beats $200/month tools,Tool Comparison,Thread + Screenshots,Twitter,"Show free alternatives: Continue.dev, Aider, local Ollama. Compare with paid tools. What you are overpaying for",#DevTools #FreeSoftware,19:00,,TO DO
+Thursday,2. FOUNDATIONS,Day 3: Streaming Responses (Make apps feel 10x faster),Beginner Series,Thread + Code,Twitter + GitHub,30-day series. Explain streaming vs batch. Show code comparison. Link to demo.,#LearnAI #Day3 #Streaming,09:00,,TO DO
+Thursday,1. LATEST,Breaking Down Latest AI News - What it means (5 min video),News Reaction,Video Analysis,Twitter,FLEXIBLE: React to real-time news. Record quick video. Post within 2 hours of announcement.,#AINews #Breaking,10:00,,FLEXIBLE
+Thursday,3. CORE CONCEPTS,Vector Databases Explained (with the Pizza analogy),Educational Fun,Thread + Meme,Twitter,Make technical relatable. Vector DB = organizing pizzas by ingredients not order number. Include funny diagram.,#VectorDB #AIExplained,15:00,,TO DO
+Thursday,4. DEV WORKFLOWS,Cursor vs Continue vs Cline: I spent $300 testing all 3,Detailed Comparison,Thread + Table,Twitter + Blog,Comprehensive: pricing features actual tests. Include surprise winner. What shocked me most,#Cursor #AICoding,19:00,,TO DO
+Friday,2. FOUNDATIONS,Day 4: Function Calling (How AI uses tools),Beginner Series,Thread + Code,Twitter,30-day series. Explain function calling with weather app example. Show before/after.,#LearnAI #Day4 #Functions,09:00,,TO DO
+Friday,1. LATEST,This Week in AI: 7 Launches That Matter (3 that don't),Weekly Roundup,Numbered Thread,Twitter,Quick-scan format. Each in 1-2 sentences. Bold predictions at end.,#AIWeekly #Roundup,11:00,,TO DO
+Friday,3. CORE CONCEPTS,Multi-Agent Systems: My $2K mistake so you don't repeat it,Case Study,Thread + Demo,Twitter + GitHub,Share actual failure. What failed in practice. What I would do differently. Include working example.,#MultiAgent #Lessons,14:00,,TO DO
+Friday,4. DEV WORKFLOWS,I automated my SaaS in 2 hours (Full timelapse + code),Build Video,Time-lapse + GitHub,Twitter + YouTube,VIRAL: Full build from scratch to deployed. Include struggles. Speed up boring parts.,#BuildInPublic #AI,19:00,,TO DO
+Saturday,2. FOUNDATIONS,Day 5: Embeddings (The magic behind AI memory),Beginner Series,Thread + Visual,Twitter,30-day series. Explain embeddings with Netflix recommendations analogy. Visual diagram.,#LearnAI #Day5 #Embeddings,09:00,,TO DO
+Saturday,1. LATEST,Hot Take: Trending Topic is overhyped. What actually matters:,Controversial Opinion,Opinion Thread,Twitter,Find trending topic. Offer contrarian view backed by data. Invite discussion.,#AI #HotTake,15:00,,TO DO
+,,,,,,,,,,
+Sunday,2. FOUNDATIONS,Day 6: Prompt Engineering (3 techniques that changed my life),Beginner Series,Thread + Examples,Twitter,"30-day series. Show: Few-shot, Chain-of-thought, Role prompting. Include exact prompts.",#LearnAI #Day6 #Prompts,09:00,,TO DO
+Sunday,3. CORE CONCEPTS,Sunday Deep Dive: Building My First AI Agent (Complete Guide),Tutorial,Long Thread + Video,Twitter + YouTube,"Comprehensive weekend content. LangChain/LangGraph tutorial. Include architecture, code, demo.",#AIAgents #Tutorial,11:00,,TO DO
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+NEW CONTENT TYPES IN WEEK 2 (Not in Week 1),,,,,,,,,,
+Content Type,Why New,Expected Impact,,,,,,,,
+Daily Series (30 days),Week 1 had no recurring daily series,"Builds loyal following, 100+ new followers",,,,,,,,
+Transparency Posts (failures + metrics),Week 1 avoided vulnerability,"1000+ saves, builds trust",,,,,,,,
+Fun Analogies (Pizza for Tech),Week 1 was formal/technical,"Higher shareability, non-technical reach",,,,,,,,
+Brutal Truth Comparisons,Week 1 comparisons were neutral,"More engaging, polarizing = viral",,,,,,,,
+React Tutorial,Week 1 did not address feedback,Expands to React developers,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+,,,,,,,,,,
+WEEK 1 vs WEEK 2: Key Differences,,,,,,,,,,
+Aspect,Week 1 Approach,Week 2 Approach,Why Changed,,,,,,,
+Analogies,Technical terms,"Pizza, Netflix, relatable",Reach non-technical audience,,,,,,,
+Series/Recurring,One-off posts,Daily 30-day series,Build habitual following,,,,,,,
+Frameworks,Streamlit heavy,React + Streamlit mix,Address user feedback,,,,,,,
