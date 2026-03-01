@@ -83,11 +83,10 @@ Once content is generated:
 
 ```bash
 cd dashboard
-node scripts/csvToMongo.js   # 1. Ingest generated CSV data into MongoDB
-npm run dev                  # 2. Start the Vite React Dashboard
-node server.js               # 3. Start the Backend API
+npm install   # (If first time)
+npm run dev   # This automatically syncs CSVs to MongoDB and starts the UI & API
 ```
-Navigate to `http://localhost:3000` to view, download (.ipynb), and copy the generated content directly to your clipboard.
+Navigate to `http://localhost:5173` to view, download (.ipynb), and copy the generated content directly to your clipboard.
 
 ## 🔑 Core Differentiators
 - **Vibe Coding Ready:** Generates exact System Prompts and interactive Test Cases for video demos.

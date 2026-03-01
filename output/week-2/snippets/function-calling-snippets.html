@@ -151,9 +151,27 @@
                 <div class="dot yellow"></div>
                 <div class="dot green"></div>
             </div>
-            <span class="title">function-calling.py</span>
+            <span class="title" id="filename">function-calling.py</span>
         </div>
         <div class="code-area" id="codeDisplay">
+            <textarea id="editorTextarea" style="display:none;">
+import os
+from openai import OpenAI
+
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+tools = [{
+    "type": "function",
+    "function": { "name": "get_weather", "parameters": {...} }
+}]
+
+response = client.chat.completions.create(
+    model="gpt-4o",
+    messages=[{"role": "user", "content": "Weather in Toyko?"}],
+    tools=tools
+)
+print(response.choices[0].message.tool_calls) # ✨ Returns parsed JSON!
+            </textarea>
             <div class="code-line"><span class="kw">import</span> <span class="bi">os</span></div>
             <div class="code-line"><span class="kw">from</span> openai <span class="kw">import</span> OpenAI</div>
             <div class="code-line">&nbsp;</div>

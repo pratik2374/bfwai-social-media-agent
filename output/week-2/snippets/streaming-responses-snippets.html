@@ -151,9 +151,24 @@
                 <div class="dot yellow"></div>
                 <div class="dot green"></div>
             </div>
-            <span class="title">streaming-responses.py</span>
+            <span class="title" id="filename">streaming-responses.py</span>
         </div>
         <div class="code-area" id="codeDisplay">
+            <textarea id="editorTextarea" style="display:none;">
+from openai import OpenAI
+import os
+
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+response = client.chat.completions.create(
+    model="gpt-4o",
+    messages=[{"role": "user", "content": "Write a haiku about AI"}],
+    stream=True # Magic toggle for real-time
+)
+
+for chunk in response:
+    print(chunk.choices[0].delta.content or "", end="", flush=True)
+            </textarea>
             <div class="code-line"><span class="kw">from</span> openai <span class="kw">import</span> OpenAI</div>
             <div class="code-line"><span class="kw">import</span> <span class="bi">os</span></div>
             <div class="code-line">&nbsp;</div>
